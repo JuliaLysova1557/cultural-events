@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: cultural-events-server
+  datasource:
+    url: ${CULTURAL_EVENTS_DB_URL:jdbc:postgresql://127.0.0.1:5434/cultural_events}
+    username: ${CULTURAL_EVENTS_DB_USERNAME:cultural_events}
+    password: ${CULTURAL_EVENTS_DB_PASSWORD:cultural_events}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${CULTURAL_EVENTS_SERVER_PORT:8081}
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never
+
+logging:
+  level:
+    org.hibernate.SQL: info
+
+app:
+  security:
+    jwt-secret: ${CULTURAL_EVENTS_JWT_SECRET:local-development-secret-change-me-2026}
+    access-token-minutes: ${CULTURAL_EVENTS_ACCESS_TOKEN_MINUTES:60}
+

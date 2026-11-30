@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cultural-events-db
+    environment:
+      POSTGRES_DB: cultural_events
+      POSTGRES_USER: cultural_events
+      POSTGRES_PASSWORD: cultural_events
+    ports:
+      - "5434:5432"
+    volumes:
+      - cultural-events-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cultural_events -d cultural_events"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  cultural-events-postgres:
+

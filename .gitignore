@@ -1,0 +1,18 @@
+# сборка Maven
+target/
+
+# запуск и готовый комплект
+.runtime/
+distribution/
+*.log
+
+# рабочие материалы курсовой и записки
+work/
+outputs/
+
+# среды разработки и система
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

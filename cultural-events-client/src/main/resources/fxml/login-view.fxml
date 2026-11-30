@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import ru.fa.culturalevents.client.ui.RevealablePasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.fa.culturalevents.client.ui.LoginController"
+            styleClass="auth-root">
+    <left>
+        <VBox prefWidth="540.0" spacing="28.0" styleClass="auth-hero" alignment="CENTER_LEFT">
+            <padding><Insets top="58" right="64" bottom="54" left="64"/></padding>
+            <Label text="КУЛЬТУРА" styleClass="editorial-wordmark"/>
+            <VBox spacing="22.0" VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
+                <Label text="Афиша&#10;культурных&#10;событий" styleClass="editorial-title" wrapText="true"/>
+                <Label text="Информационно-справочная система для поиска мероприятий, регистрации участников и работы организаторов."
+                       styleClass="editorial-description" wrapText="true"/>
+            </VBox>
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Москва" styleClass="editorial-meta"/>
+                <Label text="2026" styleClass="editorial-meta-right" HBox.hgrow="ALWAYS" maxWidth="Infinity" alignment="CENTER_RIGHT"/>
+            </HBox>
+        </VBox>
+    </left>
+    <center>
+        <StackPane styleClass="auth-form-area">
+            <VBox maxWidth="440.0" maxHeight="520.0" spacing="18.0" styleClass="auth-card">
+                <VBox spacing="7.0">
+                    <Label text="С возвращением" styleClass="form-title" wrapText="true"/>
+                    <Label text="Войдите в своё рабочее пространство" styleClass="form-subtitle" wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="8.0">
+                    <Label text="Электронная почта" styleClass="field-label"/>
+                    <TextField fx:id="emailField" promptText="name@example.com" styleClass="text-input"/>
+                </VBox>
+                <VBox spacing="8.0">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="Пароль" styleClass="field-label" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Забыли пароль?" onAction="#openPasswordRecovery" styleClass="link-button"/>
+                    </HBox>
+                    <RevealablePasswordField fx:id="passwordField" promptText="Введите пароль"/>
+                </VBox>
+
+                <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" styleClass="error-box"/>
+                <Button fx:id="loginButton" text="Продолжить" onAction="#login"
+                        maxWidth="Infinity" styleClass="primary-button"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="4.0" styleClass="auth-switch">
+                    <Label text="Нет аккаунта?" styleClass="muted-label"/>
+                    <Button text="Создать" onAction="#openRegistration" styleClass="link-button"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
